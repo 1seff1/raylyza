@@ -45,6 +45,8 @@ camera.fieldOfView = 50.0;
 
 `lookFrom` is the position, `lookAt` the point it looks at, and `fieldOfView` the vertical angle in degrees. A smaller angle zooms in.
 
+![The camera rises, moves back and circles the three spheres](docs/camera.gif)
+
 Image quality is set in the constructor in `js/camera.js`: `samplesPerPixel` for noise and `maxDepth` for the number of bounces. Higher values take longer.
 
 ## License

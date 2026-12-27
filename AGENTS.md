@@ -18,7 +18,7 @@ js/vec3.js        3D vector math
 js/vec2.js        2D vector, not used yet
 js/color.js       RGB colour math
 js/utils.js       random numbers and vectors, degrees to radians
-docs/             README image
+docs/             README image and camera animation
 ```
 
 ## How it works
