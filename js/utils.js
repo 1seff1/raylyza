@@ -10,12 +10,8 @@ function degreesToRandians(degrees) {
     return degrees * Math.PI / 180.0;
 }
 
-function randomVec3() {
-    return new Vec3(random(), random(), random());
-}
-
 function randomVec3(min, max) {
-    return new Vec3(random(min, max), random(min, max), random(min, max));
+    return new Vec3(randomInterval(min, max), randomInterval(min, max), randomInterval(min, max));
 }
 
 function randomUnitVector() {

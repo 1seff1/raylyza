@@ -78,7 +78,7 @@ class Camera {
 
         if (!hitAnything) {
             const normalize = ray.direction.normalize();
-            const a = 0.5 * normalize.y + 1.0;
+            const a = 0.5 * (normalize.y + 1.0);
             return new Color(1.0, 1.0, 1.0).multiply((1.0 - a)).add(new Color(0.5, 0.7, 1.0).multiply(a));
         }
 

@@ -29,16 +29,6 @@ docs/             README image
 - `scatter()` returns `{ scatter, scattered, attenuation }`. The book uses C++ output parameters. The `attenuation` and `scattered` arguments are leftovers and have no effect on the caller.
 - `Sphere.hit` fills the `HitRecord` that is passed in.
 
-## Known bugs
-
-Don't fix these as a side effect of another change. The first two change the rendered image, so `docs/raylyza.webp` needs a new render with the fix.
-
-- `utils.js`: `random()` ignores its arguments, so `randomVec3(min, max)` always returns components from 0 to 1. `randomUnitVector()` therefore covers only one octant. `randomInterval(min, max)` is the function it should call.
-- `camera.js`, `getColor`: the sky uses `0.5 * y + 1.0`. The book uses `0.5 * (y + 1.0)`.
-- `vec3.js`, `cross`: the z component ends in `- this.y - vector.x` and should end in `- this.y * vector.x`. This matters as soon as the camera can be moved.
-- `vec2.js`, `add`: the `return` is missing.
-- `hit-record.js`, `pointAt`: uses `origin` and `direction`, which a `HitRecord` does not have. Nothing calls it.
-
 ## Check a change
 
 There are no tests and no build. Check the syntax, then open `index.html` and compare the image with `docs/raylyza.webp`:
@@ -47,6 +37,8 @@ There are no tests and no build. Check the syntax, then open `index.html` and co
 for f in raytracer.js js/*.js; do node --check "$f"; done
 ```
 
+A change that affects the image needs a new `docs/raylyza.webp`, rendered with the committed scene and settings.
+
 For quick checks, lower `samplesPerPixel` for the moment and set it back afterwards.
 
 ## Rules
@@ -54,7 +46,7 @@ For quick checks, lower `samplesPerPixel` for the moment and set it back afterwa
 - No libraries, bundler, npm or CDN links.
 - Look at `git status` first. The owner may have uncommitted experiments. Don't overwrite them, and don't commit them with your own changes.
 - Keep names close to the book, so the code can be read next to it.
-- Update `README.md` when features or known issues change.
+- Update `README.md` when features change.
 - Plain English, short sentences, no marketing words.
 
 ## Commits

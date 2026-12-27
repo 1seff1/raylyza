@@ -5,9 +5,9 @@ class Vec2 {
     }
 
     add(vector) {
-        new Vec2(
-        this.x + vector.x,
-        this.y + vector.y);
+        return new Vec2(
+            this.x + vector.x,
+            this.y + vector.y);
     }
 
     minus(vector) {

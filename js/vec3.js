@@ -54,8 +54,7 @@ class Vec3 {
         return new Vec3(
             this.y * vector.z - this.z * vector.y,
             this.z * vector.x - this.x * vector.z,
-            this.x * vector.y - this.y - vector.x,
-            
+            this.x * vector.y - this.y * vector.x
         );
     }
 

@@ -2,7 +2,7 @@
 
 A small raytracer in plain JavaScript that draws to a canvas. No libraries, no build step.
 
-![A matte blue sphere between a fuzzy silver and a copper metal sphere, on green ground under a blue sky](docs/raylyza.webp)
+![A matte blue sphere between a fuzzy silver and a copper metal sphere, on olive ground under a pale blue sky](docs/raylyza.webp)
 
 ## Why
 
@@ -35,11 +35,6 @@ new Sphere(new Vec3(0.0, 0.0, -1.5), 0.5, new Metal(new Color(0.8, 0.8, 0.8), 0.
 ```
 
 Image quality is set in the constructor in `js/camera.js`: `samplesPerPixel` for noise and `maxDepth` for the number of bounces. Higher values take longer.
-
-## Known issues
-
-- Random scatter directions only point one way per axis, so shadows and fuzzy reflections lean to one side.
-- The sky gradient differs slightly from the book.
 
 ## License
 
