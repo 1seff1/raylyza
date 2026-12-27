@@ -6,7 +6,7 @@ A small raytracer in plain JavaScript that draws to a canvas. No libraries, no b
 
 ## Why
 
-I wanted a compute-heavy JavaScript workload to try out on embedded NXP i.MX6 hardware. A raytracer fits well: it is little code and a lot of floating-point math.
+I wanted to write a raytracer. I made it in HTML and JavaScript so it also runs in a web view on an embedded i.MX6 device.
 
 I built it in December 2024 by following [*Ray Tracing in One Weekend*](https://raytracing.github.io/books/RayTracingInOneWeekend.html) by Peter Shirley, Trevor David Black and Steve Hollasch. The book uses C++. This is my JavaScript version.
 
