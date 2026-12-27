@@ -1,6 +1,6 @@
 class Camera {
     constructor() {
-        this.aspectRatio = 1;
+        this.aspectRatio = 16.0 / 9.0;
         this.canvas = null;
         this.width = 0;
         this.height = 0;
@@ -13,10 +13,14 @@ class Camera {
         this.samplesPerPixel = 10.0;
         this.pixelSamplesScale = 1.0 / this.samplesPerPixel;
         this.maxDepth = 10;
+        this.fieldOfView = 90.0;
+        this.lookFrom = new Vec3(0, 0, 0);
+        this.lookAt = new Vec3(0, 0, -1);
+        this.vUp = new Vec3(0, 1, 0);
     }
 
     initialize() {
-        this.aspectRatio = 16.0 / 9.0;
+        const focalLength = this.lookFrom.minus(this.lookAt).length();
         this.canvas = document.getElementById("canvas");
         this.width = this.canvas.width;
         this.height = Math.max(Math.floor(this.width / this.aspectRatio), 1);
@@ -24,20 +28,29 @@ class Camera {
         this.context = this.canvas.getContext("2d");
         this.imageData = this.context.createImageData(this.width, this.height);
 
-        const viewportHeight = 2.0;
+        // Determine viewport dimensions
+        const theta = degreesToRandians(this.fieldOfView);
+        const h = Math.tan(theta / 2.0);
+        const viewportHeight = 2.0 * h * focalLength;
         const viewportWidth = viewportHeight * (this.width / this.height);
 
-        // Camera
-        const focalLength = 1.0;
-        this.cameraCenter = new Vec3(0, 0, 0);
+        // Calculate u, v, w unit basis vectors for the camera coordinate frame
+        const w = this.lookFrom.minus(this.lookAt).normalize();
+        const u = this.vUp.cross(w).normalize();
+        const v = w.cross(u).normalize();
 
-        const viewportU = new Vec3(viewportWidth, 0, 0);
-        const viewportV = new Vec3(0, -viewportHeight, 0);
+        // Camera
+        this.cameraCenter = this.lookFrom;
+
+        // Vectors along the viewport edges: u points right, v points up
+        const viewportU = u.multiply(viewportWidth);
+        const viewportV = v.multiply(-viewportHeight);
 
         this.pixelDeltaU = viewportU.divide(this.width);
         this.pixelDeltaV = viewportV.divide(this.height);
 
-        const viewportUpperLeft = this.cameraCenter.minus(new Vec3(0, 0, focalLength)).minus(viewportU.divide(2)).minus(viewportV.divide(2));
+        // Calculate location of upper left pixel
+        const viewportUpperLeft = this.cameraCenter.minus(w.multiply(focalLength)).minus(viewportU.divide(2)).minus(viewportV.divide(2));
         this.pixel00Location = viewportUpperLeft.add((this.pixelDeltaU.add(this.pixelDeltaV).multiply(0.5)));
     }
 
@@ -61,7 +74,7 @@ class Camera {
 
     getColor(ray, world, depth) {
 
-        if (depth < 0) {
+        if (depth <= 0) {
             return new Color(0, 0, 0);
         }
 

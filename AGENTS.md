@@ -4,7 +4,7 @@ Instructions for AI coding agents (Claude Code, Codex, Copilot, Cursor and other
 
 ## What this is
 
-A small learning project: a raytracer in plain JavaScript that follows [Ray Tracing in One Weekend](https://raytracing.github.io/books/RayTracingInOneWeekend.html). It covers the book up to fuzzy metal. The repo is public.
+A small learning project: a raytracer in plain JavaScript that follows [Ray Tracing in One Weekend](https://raytracing.github.io/books/RayTracingInOneWeekend.html). It covers the book up to fuzzy metal, plus the positionable camera. The repo is public.
 
 ```
 index.html        canvas and script tags, in load order
@@ -26,6 +26,7 @@ docs/             README image
 - Classic scripts that share global scope. There are no modules, so it runs from `file://`. A new file needs a `<script>` tag in `index.html`, before `raytracer.js`.
 - `Vec3` and `Color` methods return new objects. The exception is `Color.clamp()`, which changes the object.
 - `Camera.render` is synchronous and blocks the page until the image is complete.
+- The camera is set through `lookFrom`, `lookAt`, `vUp` and `fieldOfView` before `render`. `lookFrom` and `lookAt` must differ, and `vUp` must not be parallel to the view direction.
 - `scatter()` returns `{ scatter, scattered, attenuation }`. The book uses C++ output parameters. The `attenuation` and `scattered` arguments are leftovers and have no effect on the caller.
 - `Sphere.hit` fills the `HitRecord` that is passed in.
 

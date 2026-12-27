@@ -11,5 +11,9 @@ const world = [
 ];
 
 const camera = new Camera();
+camera.lookFrom = new Vec3(0, 0, 0);
+camera.lookAt = new Vec3(0, 0, -1);
+camera.vUp = new Vec3(0, 1, 0);
+camera.fieldOfView = 90.0;
 
 camera.render(world);
