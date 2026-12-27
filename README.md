@@ -1,0 +1,46 @@
+# raylyza
+
+A small raytracer in plain JavaScript that draws to a canvas. No libraries, no build step.
+
+![A matte blue sphere between a fuzzy silver and a copper metal sphere, on green ground under a blue sky](docs/raylyza.webp)
+
+## Why
+
+I wanted a compute-heavy JavaScript workload to try out on embedded NXP i.MX6 hardware. A raytracer fits well: it is little code and a lot of floating-point math.
+
+I built it in December 2024 by following [*Ray Tracing in One Weekend*](https://raytracing.github.io/books/RayTracingInOneWeekend.html) by Peter Shirley, Trevor David Black and Steve Hollasch. The book uses C++. This is my JavaScript version.
+
+## Run it
+
+Clone the repo and open `index.html` in a browser. You don't need a server.
+
+The page stays blank until the image is done, because everything runs in one go on the main thread. That can take from a few seconds to much longer on slow hardware.
+
+## What it does
+
+- Spheres, with the closest hit per ray
+- Matte (Lambertian) and metal materials, with adjustable fuzziness for metal
+- Reflections with a limited number of bounces
+- Anti-aliasing with several random samples per pixel
+- Gamma correction
+
+From the book, glass, the movable camera and depth of field are missing.
+
+## Change the scene
+
+The spheres and materials are in `raytracer.js`:
+
+```js
+new Sphere(new Vec3(0.0, 0.0, -1.5), 0.5, new Metal(new Color(0.8, 0.8, 0.8), 0.3))
+```
+
+Image quality is set in the constructor in `js/camera.js`: `samplesPerPixel` for noise and `maxDepth` for the number of bounces. Higher values take longer.
+
+## Known issues
+
+- Random scatter directions only point one way per axis, so shadows and fuzzy reflections lean to one side.
+- The sky gradient differs slightly from the book.
+
+## License
+
+[MIT](LICENSE)
