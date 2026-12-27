@@ -47,7 +47,24 @@ camera.fieldOfView = 50.0;
 
 ![The camera rises, moves back and circles the three spheres](docs/camera.gif)
 
-Image quality is set in the constructor in `js/camera.js`: `samplesPerPixel` for noise and `maxDepth` for the number of bounces. Higher values take longer.
+This animation is rendered with 100 samples per pixel.
+
+## Quality and render time
+
+Image quality is set in the constructor in `js/camera.js`: `samplesPerPixel` for noise and `maxDepth` for the number of bounces.
+
+More samples mean less noise. This is the edge of the silver sphere, enlarged three times:
+
+![The same reflection with 1, 10, 100 and 1000 samples per pixel: coloured dots at first, smooth at the end](docs/samples.png)
+
+Render time grows in step with the samples, but the noise only halves with four times as many.
+
+| 800 × 450 pixels, 10 bounces | 10 samples (default) | 100 samples |
+|---|---|---|
+| One image, one process | 1.7 s | 16.4 s |
+| Animation, 108 images, 6 processes | 55 s | 9 min 52 s |
+
+Measured in Node.js 20.10 on an AMD Ryzen 5 3600 (6 cores, 3.6 GHz) with 16 GB RAM and Windows 11. The GPU is not used. Times in a browser can differ.
 
 ## License
 
